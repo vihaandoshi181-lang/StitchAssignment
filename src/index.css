@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+@theme {
+  /* Color Palette from Thee Fruit Corner Design System */
+  --color-primary: #b84a27;
+  --color-on-primary: #ffffff;
+  --color-primary-container: #a33e1b;
+  --color-on-primary-container: #ffffff;
+
+  --color-secondary: #4e5d3c;
+  --color-on-secondary: #ffffff;
+  --color-secondary-container: #e6ecdf;
+  --color-on-secondary-container: #2a331e;
+
+  --color-tertiary: #783341;
+  --color-on-tertiary: #ffffff;
+  --color-tertiary-container: #fbe8eb;
+  --color-on-tertiary-container: #581a29;
+
+  --color-citrus: #d98218;
+  --color-on-citrus: #2f2f2f;
+
+  --color-error: #ba1a1a;
+  --color-on-error: #ffffff;
+  --color-error-container: #ffdad6;
+  --color-on-error-container: #93000a;
+
+  --color-background: #fdf7f0;
+  --color-on-background: #2a1810;
+  --color-surface: #fdf7f0;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-low: #f5e9dc;
+  --color-surface-container: #ead7c3;
+  --color-surface-container-high: #dfc9b4;
+  --color-surface-container-highest: #d4b89e;
+  --color-on-surface: #2a1810;
+  --color-on-surface-variant: #5c3d2e;
+
+  --color-outline: #7d5b4b;
+  --color-outline-variant: #dfc9b4;
+  --color-inverse-surface: #2a1810;
+  --color-inverse-on-surface: #fdf7f0;
+  --color-scrim: #000000;
+
+  /* Fonts */
+  --font-display: "Bitter", Georgia, serif;
+  --font-headline: "Bitter", Georgia, serif;
+  --font-title: "Instrument Sans", system-ui, sans-serif;
+  --font-body: "Instrument Sans", system-ui, sans-serif;
+  --font-label: "Instrument Sans", system-ui, sans-serif;
+  --font-mono: "Source Code Pro", ui-monospace, monospace;
+
+  /* Transition Tokens */
+  --ease-state-change: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-image-hover: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-surface-enter: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--color-surface);
+    color: var(--color-on-surface);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: var(--color-secondary-container);
+    color: var(--color-on-secondary-container);
+  }
+}
+
+.reveal-section {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 600ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 600ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-section.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-section {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .custom-cursor-dot {
+    display: none !important;
+  }
+  html {
+    scroll-behavior: auto !important;
+  }
+}

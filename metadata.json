@@ -1,0 +1,6 @@
+{
+  "name": "Thee Fruit Corner",
+  "description": "Fresh fruits, fruit bowls, salads, cold-pressed juices, sprouts and healthy platters made fresh and ready for you.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
